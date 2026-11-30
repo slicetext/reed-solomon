@@ -1,6 +1,7 @@
 #include <cstdint>
-#include <stdexcept>
 #include <array>
+#include <stdexcept>
+#include "GFNumber.h"
 
 // Helper Log and Antilog table generation at compile time
 namespace {
@@ -30,39 +31,37 @@ namespace {
     constexpr auto antilog = generate_tables<false>();
 }
 
-class GFNumber {
-    uint8_t data;
+GFNumber::GFNumber(uint8_t data) : data(data) {}
 
+GFNumber GFNumber::operator+(const GFNumber& other) const {
+    return GFNumber(data ^ other.data);
+}
 
-    public:
-        GFNumber(uint8_t data) : data(data) {}
+GFNumber GFNumber::operator-(const GFNumber& other) const {
+    return GFNumber(data ^ other.data);
+}
 
-        GFNumber operator+(const GFNumber& other) const {
-            return GFNumber(data ^ other.data);
-        }
+GFNumber GFNumber::operator*(const GFNumber& other) const {
+    if(data == 0 || other.data == 0) {
+        return GFNumber(0);
+    }
+    // a * b = antilog(log(a)) * antilog(log(b)) = antilog(log(a) + log(b))
+    // Because we have a double length antilog table, if the index wraps past 255 it is still correct
+    return GFNumber(antilog[log[data] + log[other.data]]);
+}
 
-        GFNumber operator-(const GFNumber& other) const {
-            return GFNumber(data ^ other.data);
-        }
+GFNumber GFNumber::operator/(const GFNumber& other) const {
+    if(other.data == 0) {
+        throw std::domain_error("Attempted to divide by Zero");
+    }
+    if(data == 0) {
+        return GFNumber(0);
+    }
+    // a / b = antilog(log(a)) / antilog(log(b)) = antilog(log(a) - log(b))
+    // Because we have a double length antilog table, I can just add 255
+    return GFNumber(antilog[log[data] - log[other.data] + 255]);
+}
 
-        GFNumber operator*(const GFNumber& other) const {
-            if(data == 0 || other.data == 0) {
-                return GFNumber(0);
-            }
-            // a * b = antilog(log(a)) * antilog(log(b)) = antilog(log(a) + log(b))
-            // Because we have a double length antilog table, if the index wraps past 255 it is still correct
-            return GFNumber(antilog[log[data] + log[other.data]]);
-        }
-
-        GFNumber operator/(const GFNumber& other) const {
-            if(other.data == 0) {
-                throw std::domain_error("Attempted to divide by Zero");
-            }
-            if(data == 0) {
-                return GFNumber(0);
-            }
-            // a / b = antilog(log(a)) / antilog(log(b)) = antilog(log(a) - log(b))
-            // Because we have a double length antilog table, I can just add 255
-            return GFNumber(antilog[log[data] - log[other.data] + 255]);
-        }
-};
+bool GFNumber::operator==(const GFNumber& other) const {
+    return data == other.data;
+}

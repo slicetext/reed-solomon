@@ -11,4 +11,5 @@ class GFNumber {
         GFNumber operator-(const GFNumber& other) const;
         GFNumber operator*(const GFNumber& other) const;
         GFNumber operator/(const GFNumber& other) const;
+        bool operator==(const GFNumber& other) const;
 };

@@ -1,25 +1,19 @@
 #pragma once
 
+#include <vector>
 #include "GFNumber.h"
-#include <array>
-#include <span>
 
-template<int size>
 class Polynomial {
-    std::array<GFNumber, size> data;
+    std::vector<GFNumber> data;
 
     public:
-        Polynomial(std::array<GFNumber, size> data) : data(data) {}
+        Polynomial(std::vector<GFNumber> data);
 
-        Polynomial<size> operator*(GFNumber &scalar) const {
-            std::array<GFNumber, size> temp = data;
-            for(int i = 0; i < size; i++) {
-                temp[i] *= scalar;
-            }
-            return Polynomial(temp);
-        }
+        std::vector<GFNumber> value() const;
 
-        Polynomial<size> operator*(std::span<const GFNumber> &other) {
-            std::array<GFNumber, size> temp;
-        }
+        Polynomial operator*(GFNumber &scalar) const;
+
+        Polynomial operator*(Polynomial &other) const;
+
+        bool operator==(const Polynomial &other) const;
 };
