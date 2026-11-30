@@ -11,9 +11,13 @@ class Polynomial {
 
         std::vector<GFNumber> value() const;
 
-        Polynomial operator*(GFNumber &scalar) const;
+        Polynomial operator*(const GFNumber &scalar) const;
 
-        Polynomial operator*(Polynomial &other) const;
+        Polynomial operator*(const Polynomial &other) const;
 
-        bool operator==(const Polynomial &other) const;
+        Polynomial operator+(const Polynomial &other) const;
+
+        Polynomial operator-(const Polynomial &other) const;
+
+        Polynomial operator/(const Polynomial &other) const;
 };
