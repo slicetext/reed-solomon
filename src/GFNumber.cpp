@@ -31,6 +31,8 @@ namespace {
     constexpr auto antilog = generate_tables<false>();
 }
 
+GFNumber::GFNumber() : data(0) {}
+
 GFNumber::GFNumber(uint8_t data) : data(data) {}
 
 GFNumber GFNumber::operator+(const GFNumber& other) const {

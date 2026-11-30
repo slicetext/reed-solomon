@@ -17,7 +17,7 @@ Polynomial Polynomial::operator*(GFNumber &scalar) const {
 }
 
 Polynomial Polynomial::operator*(Polynomial &other) const {
-    std::vector<GFNumber> temp;
+    std::vector<GFNumber> temp(data.size() + other.data.size() - 1);
 
     for(int i = 0; i < temp.size(); i++) {
         for(int j = 0; j < other.value().size(); j++) {

@@ -5,6 +5,7 @@ class GFNumber {
     uint8_t data;
 
     public:
+        GFNumber();
         GFNumber(uint8_t data);
 
         GFNumber operator+(const GFNumber& other) const;
