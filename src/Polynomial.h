@@ -1,15 +1,19 @@
 #pragma once
 
-#include <vector>
+#include <deque>
 #include "GFNumber.h"
 
+struct PolyDivResult;
+
 class Polynomial {
-    std::vector<GFNumber> data;
+    std::deque<GFNumber> data;
+
+    Polynomial belowDegree(int n) const;
 
     public:
-        Polynomial(std::vector<GFNumber> data);
+        Polynomial(std::deque<GFNumber> data);
 
-        std::vector<GFNumber> value() const;
+        std::deque<GFNumber> value() const;
 
         Polynomial operator*(const GFNumber &scalar) const;
 
@@ -19,5 +23,10 @@ class Polynomial {
 
         Polynomial operator-(const Polynomial &other) const;
 
-        Polynomial operator/(const Polynomial &other) const;
+        PolyDivResult operator/(const Polynomial &other) const;
+};
+
+struct PolyDivResult {
+    Polynomial quotient;
+    Polynomial remainder;
 };

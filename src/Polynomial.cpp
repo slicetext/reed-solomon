@@ -1,16 +1,26 @@
 #include <algorithm>
-#include <vector>
+#include <stdexcept>
+#include <deque>
 #include "GFNumber.h"
 #include "Polynomial.h"
 
-Polynomial::Polynomial(std::vector<GFNumber> data) : data(data) {}
+namespace {
+    std::deque<GFNumber> removeLeadingZeros(std::deque<GFNumber> polynomial) {
+        while(polynomial.size() > 1 && polynomial[0] == GFNumber(0)) {
+            polynomial.pop_front();
+        }
+        return polynomial;
+    }
+}
 
-std::vector<GFNumber> Polynomial::value() const {
+Polynomial::Polynomial(std::deque<GFNumber> data) : data(data) {}
+
+std::deque<GFNumber> Polynomial::value() const {
     return data;
 }
 
 Polynomial Polynomial::operator*(const GFNumber &scalar) const {
-    std::vector<GFNumber> temp = data;
+    std::deque<GFNumber> temp = data;
     for(int i = 0; i < temp.size(); i++) {
         temp[i] = temp[i] * scalar;
     }
@@ -18,7 +28,7 @@ Polynomial Polynomial::operator*(const GFNumber &scalar) const {
 }
 
 Polynomial Polynomial::operator*(const Polynomial &other) const {
-    std::vector<GFNumber> temp(data.size() + other.data.size() - 1);
+    std::deque<GFNumber> temp(data.size() + other.data.size() - 1);
 
     for(int i = 0; i < temp.size(); i++) {
         for(int j = 0; j < other.value().size(); j++) {
@@ -33,7 +43,7 @@ Polynomial Polynomial::operator+(const Polynomial &other) const {
     auto other_size = other.data.size();
     auto longest = std::max(this_size, other_size);
 
-    std::vector<GFNumber> result(longest);
+    std::deque<GFNumber> result(longest);
 
     // There's got to be a better way to do this
     int offset;
@@ -58,17 +68,8 @@ Polynomial Polynomial::operator+(const Polynomial &other) const {
             result[i] = data[i] + other.data[i];
         }
     }
-    int pop_index = 0;
-    while(pop_index < result.size() && result[pop_index] == GFNumber(0)) {
-        pop_index++;
-    }
-    if(pop_index > 0) {
-        std::vector<GFNumber> resized(result.size() - pop_index);
-        for(int i = pop_index; i < result.size(); i++) {
-            resized[i - pop_index] = result[i];
-        }
-        return resized;
-    }
+
+    return removeLeadingZeros(result);
     return result;
 
 }
@@ -78,6 +79,33 @@ Polynomial Polynomial::operator-(const Polynomial &other) const {
     return *this + other;
 }
 
-Polynomial Polynomial::operator/(const Polynomial &other) const {
+PolyDivResult Polynomial::operator/(const Polynomial &other) const {
+    Polynomial remainder = removeLeadingZeros(this->value());
+    Polynomial denominator = removeLeadingZeros(other.value());
+
+    // Division by zero
+    if(denominator.value().empty()) {
+        throw std::invalid_argument("Div by zero");
+    }
+    // Numerator smaller than denominator
+    if (remainder.value().size() < denominator.value().size()) {
+        return PolyDivResult{Polynomial({GFNumber(0)}), remainder};
+    }
+    auto quotient = std::deque<GFNumber>(remainder.value().size() - denominator.value().size() + 1);
+
+    for(int i = 0; i < quotient.size(); i++) {
+        GFNumber firstTermResult = remainder.value()[0]/ denominator.value()[0];
+        quotient[i] = firstTermResult;
+
+        Polynomial subtractor = denominator * firstTermResult;
+        // Subtract subtractor from front of remainder
+        for(int i = 0; i < subtractor.data.size(); i++) {
+            remainder.data[i] = remainder.data[i] - subtractor.data[i];
+        }
+
+        remainder.data.pop_front();
+    }
+
+    return PolyDivResult{Polynomial(quotient), remainder};
 }
 

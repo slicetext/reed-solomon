@@ -25,3 +25,10 @@ TEST(Polynomial, PolySub) {
     Polynomial b = Polynomial({3, 4, 8});
     EXPECT_EQ( ((a + b).value()), (Polynomial({5, 15}).value()) );
 }
+
+TEST(Polynomial, PolyDiv) {
+    Polynomial a = Polynomial({7, 3, 2, 2, 3});
+    Polynomial b = Polynomial({3, 1, 2});
+    EXPECT_EQ( ((a / b).quotient.value()), (Polynomial({246, 83, 96}).value()) );
+    EXPECT_EQ( ((a / b).remainder.value()), (Polynomial({196, 195}).value()) );
+}
