@@ -15,6 +15,8 @@ class Polynomial {
 
         std::deque<GFNumber> value() const;
 
+        GFNumber evaluateAt(const GFNumber &xval) const;
+
         Polynomial operator*(const GFNumber &scalar) const;
 
         Polynomial operator*(const Polynomial &other) const;

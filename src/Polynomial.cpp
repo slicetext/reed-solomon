@@ -19,6 +19,20 @@ std::deque<GFNumber> Polynomial::value() const {
     return data;
 }
 
+GFNumber Polynomial::evaluateAt(const GFNumber &xval) const {
+    GFNumber sum = 0;
+    for(int i = 0; i < data.size(); i++) {
+        int degree = data.size() - i - 1;
+        GFNumber term = data[i];
+        // Apply xval
+        for(int j = 0; j < degree; j++) {
+            term = term * xval;
+        }
+        sum = sum + term;
+    }
+    return sum;
+}
+
 Polynomial Polynomial::operator*(const GFNumber &scalar) const {
     std::deque<GFNumber> temp = data;
     for(int i = 0; i < temp.size(); i++) {

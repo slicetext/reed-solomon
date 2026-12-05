@@ -8,6 +8,13 @@ TEST(Polynomial, PolyScale) {
     EXPECT_EQ(((a * b).value()), (Polynomial({6,3,9}).value()));
 }
 
+TEST(Polynomial, PolyEval) {
+    Polynomial a = Polynomial({3, 4, 2});
+    EXPECT_EQ( (a.evaluateAt(0)), (2) );
+    EXPECT_EQ( (a.evaluateAt(1)), (5) );
+    EXPECT_EQ( (a.evaluateAt(2)), (6) );
+}
+
 TEST(Polynomial, PolyMult) {
     Polynomial a = Polynomial({2, 1, 7});
     Polynomial b = Polynomial({3, 4, 8});
