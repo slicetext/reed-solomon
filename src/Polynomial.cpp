@@ -33,9 +33,13 @@ GFNumber Polynomial::evaluateAt(const GFNumber &xval) const {
     return sum;
 }
 
+int Polynomial::degree() const {
+    return data.size() - 1;
+}
+
 Polynomial Polynomial::operator*(const GFNumber &scalar) const {
     std::deque<GFNumber> temp = data;
-    for(int i = 0; i < temp.size(); i++) {
+    for(int i = 0; i < data.size(); i++) {
         temp[i] = temp[i] * scalar;
     }
     return Polynomial(temp);
@@ -44,7 +48,7 @@ Polynomial Polynomial::operator*(const GFNumber &scalar) const {
 Polynomial Polynomial::operator*(const Polynomial &other) const {
     std::deque<GFNumber> temp(data.size() + other.data.size() - 1);
 
-    for(int i = 0; i < temp.size(); i++) {
+    for(int i = 0; i < data.size(); i++) {
         for(int j = 0; j < other.value().size(); j++) {
             temp[i + j] = data[i] * other.value()[j] + temp[i + j];
         }
@@ -98,7 +102,8 @@ PolyDivResult Polynomial::operator/(const Polynomial &other) const {
     Polynomial denominator = removeLeadingZeros(other.value());
 
     // Division by zero
-    if(denominator.value().empty()) {
+    std::deque zero = {GFNumber(0)};
+    if(denominator.value() == zero) {
         throw std::invalid_argument("Div by zero");
     }
     // Numerator smaller than denominator
@@ -113,13 +118,13 @@ PolyDivResult Polynomial::operator/(const Polynomial &other) const {
 
         Polynomial subtractor = denominator * firstTermResult;
         // Subtract subtractor from front of remainder
-        for(int i = 0; i < subtractor.data.size(); i++) {
-            remainder.data[i] = remainder.data[i] - subtractor.data[i];
+        for(int j = 0; j < subtractor.data.size(); j++) {
+            remainder.data[j] = remainder.data[j] - subtractor.data[j];
         }
 
         remainder.data.pop_front();
     }
 
-    return PolyDivResult{Polynomial(quotient), remainder};
+    return PolyDivResult{Polynomial(quotient), Polynomial(removeLeadingZeros(remainder.value()))};
 }
 

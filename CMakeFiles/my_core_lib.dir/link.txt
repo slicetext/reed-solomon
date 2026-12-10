@@ -1,0 +1,2 @@
+/usr/bin/ar qc libmy_core_lib.a CMakeFiles/my_core_lib.dir/src/Decode.cpp.o CMakeFiles/my_core_lib.dir/src/Encode.cpp.o CMakeFiles/my_core_lib.dir/src/GFNumber.cpp.o CMakeFiles/my_core_lib.dir/src/Polynomial.cpp.o
+/usr/bin/ranlib libmy_core_lib.a
