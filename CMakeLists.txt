@@ -19,6 +19,7 @@ add_library(my_core_lib ${LIB_SOURCES})
 target_include_directories(my_core_lib PUBLIC
   "${CMAKE_CURRENT_SOURCE_DIR}/src"
 )
+target_compile_options(my_core_lib PUBLIC -g)
 
 # 4. Build your main app only if src/main.cpp exists yet
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")

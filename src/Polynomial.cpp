@@ -15,7 +15,7 @@ namespace {
 
 Polynomial::Polynomial(std::deque<GFNumber> data) : data(data) {}
 
-std::deque<GFNumber> Polynomial::value() const {
+const std::deque<GFNumber>& Polynomial::value() const noexcept {
     return data;
 }
 

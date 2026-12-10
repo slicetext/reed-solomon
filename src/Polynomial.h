@@ -11,7 +11,7 @@ class Polynomial {
     public:
         Polynomial(std::deque<GFNumber> data);
 
-        std::deque<GFNumber> value() const;
+        const std::deque<GFNumber>& value() const noexcept;
 
         GFNumber evaluateAt(const GFNumber &xval) const;
 
