@@ -1,1 +1,0 @@
-/usr/bin/c++ -g CMakeFiles/unit_tests.dir/TestDecode.cpp.o CMakeFiles/unit_tests.dir/TestEncode.cpp.o CMakeFiles/unit_tests.dir/TestGFNumber.cpp.o CMakeFiles/unit_tests.dir/TestPolynomial.cpp.o -o unit_tests  ../libmy_core_lib.a ../lib/libgtest_main.a ../lib/libgtest.a 
