@@ -1,5 +1,6 @@
 #include <cstdint>
 #include <array>
+#include <ostream>
 #include <stdexcept>
 #include "GFNumber.h"
 

@@ -6,6 +6,10 @@
 
 namespace {
     std::deque<GFNumber> removeLeadingZeros(std::deque<GFNumber> polynomial) {
+        if(polynomial.empty()) {
+            return {GFNumber(0)};
+        }
+
         while(polynomial.size() > 1 && polynomial[0] == GFNumber(0)) {
             polynomial.pop_front();
         }
@@ -34,7 +38,7 @@ GFNumber Polynomial::evaluateAt(const GFNumber &xval) const {
 }
 
 int Polynomial::degree() const {
-    return data.size() - 1;
+    return removeLeadingZeros(data).size() - 1;
 }
 
 Polynomial Polynomial::operator*(const GFNumber &scalar) const {
@@ -88,8 +92,6 @@ Polynomial Polynomial::operator+(const Polynomial &other) const {
     }
 
     return removeLeadingZeros(result);
-    return result;
-
 }
 
 // Adding and subtracting are equivelant

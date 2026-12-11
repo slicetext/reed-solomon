@@ -24,12 +24,12 @@ TEST(Decode, DecodeEasy) {
 TEST(Decode, AllThrough) {
     using namespace internal;
     Polynomial a = Polynomial({3, 4, 2});
-    std::vector<GFNumber> xvals = {0, 1, 2, 3, 4};
+    std::vector<GFNumber> xvals = {0, 1, 2, 3, 4, 5, 6};
     Polynomial d = encode(a, xvals);
     auto values = d.value();
     values[1] = 217;
 
-    EXPECT_EQ( (decode(d, xvals, 3).value()), (Polynomial({3, 4, 2}).value()) );
+    EXPECT_EQ( (decode(Polynomial(values), xvals, 3).value()), (Polynomial({3, 4, 2}).value()) );
 }
 
 TEST(Decode, Big) {
@@ -39,7 +39,7 @@ TEST(Decode, Big) {
     auto values = d.value();
     values[1] = 217;
 
-    EXPECT_EQ( (decode(d, xvals, 8).value()), (a.value()) );
+    EXPECT_EQ( (decode(Polynomial(values), xvals, 8).value()), (a.value()) );
 }
 
 TEST(Decode, Bigger) {
@@ -49,5 +49,5 @@ TEST(Decode, Bigger) {
     auto values = d.value();
     values[1] = 217;
 
-    EXPECT_EQ( (decode(d, xvals, 253).value()), (a.value()) );
+    EXPECT_EQ( (decode(Polynomial(values), xvals, 253).value()), (a.value()) );
 }

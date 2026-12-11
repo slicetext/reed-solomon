@@ -1,6 +1,8 @@
 #include "Decode.h"
 #include "GFNumber.h"
 #include "Polynomial.h"
+#include <deque>
+#include <stdexcept>
 #include <vector>
 #include <tuple>
 
@@ -22,7 +24,7 @@ namespace internal {
                 }
             }
 
-            for(int j = 0; j < n; j++) {
+            for(int j = 0; j < numerator.value().size(); j++) {
                 result[j] = result[j] + (numerator.value()[j] / denominator) * data.value()[i];
             }
         }
@@ -31,8 +33,8 @@ namespace internal {
 
     std::tuple<Polynomial, Polynomial, Polynomial> extendedEuclideanAlgorithm(Polynomial n, Polynomial d, int stopThreshold) {
         Polynomial x0 = Polynomial({1});
-        Polynomial x1 = Polynomial({1});
-        Polynomial y0 = Polynomial({1});
+        Polynomial x1 = Polynomial({0});
+        Polynomial y0 = Polynomial({0});
         Polynomial y1 = Polynomial({1});
 
         while(d.degree() >= stopThreshold) {
@@ -40,17 +42,19 @@ namespace internal {
             n = d;
             d = temp.remainder;
 
-            x1 = x0 - (temp.quotient * x1);
+            auto old_x0 = x0;
             x0 = x1;
-            y1 = y0 - (temp.quotient * y1);
+            x1 = old_x0 - (temp.quotient * x1);
+            auto old_y0 = y0;
             y0 = y1;
+            y1 = old_y0 - (temp.quotient * y1);
         }
         return std::make_tuple(d, x1, y1);
     }
 }
 
 Polynomial decode(Polynomial data, std::vector<GFNumber> xvals, int k) {
-    auto g_0 = internal::lagrangeInterpolation(data, xvals, data.value().size());
+    auto g_0 = internal::lagrangeInterpolation(data, xvals, xvals.size());
     Polynomial g_1 = Polynomial({1});
     for(GFNumber i : xvals) {
         g_1 = g_1 * Polynomial({1, i});
@@ -61,5 +65,11 @@ Polynomial decode(Polynomial data, std::vector<GFNumber> xvals, int k) {
     auto u = std::get<1>(temp);
     auto v = std::get<2>(temp);
 
-    return (r / v).quotient;
+    auto result = r / v;
+
+    if(result.remainder.value() != Polynomial({0}).value()) {
+        throw std::runtime_error("Bad decode");
+    }
+
+    return result.quotient;
 }
