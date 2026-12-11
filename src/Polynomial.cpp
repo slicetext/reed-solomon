@@ -39,8 +39,8 @@ int Polynomial::degree() const {
 
 Polynomial Polynomial::operator*(const GFNumber &scalar) const {
     std::deque<GFNumber> temp = data;
-    for(int i = 0; i < data.size(); i++) {
-        temp[i] = temp[i] * scalar;
+    for(GFNumber& i : temp) {
+        i = i * scalar;
     }
     return Polynomial(temp);
 }
