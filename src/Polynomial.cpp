@@ -25,15 +25,11 @@ const std::deque<GFNumber>& Polynomial::value() const noexcept {
 
 GFNumber Polynomial::evaluateAt(const GFNumber &xval) const {
     GFNumber sum = 0;
-    for(int i = 0; i < data.size(); i++) {
-        int degree = data.size() - i - 1;
-        GFNumber term = data[i];
-        // Apply xval
-        for(int j = 0; j < degree; j++) {
-            term = term * xval;
-        }
-        sum = sum + term;
+    for(int i = 0; i < data.size() - 1; i++) {
+        sum = sum + data[i];
+        sum = sum * xval;
     }
+    sum = sum + data[data.size() - 1];
     return sum;
 }
 
