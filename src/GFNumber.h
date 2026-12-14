@@ -18,5 +18,9 @@ class GFNumber {
         friend std::ostream& operator<<(std::ostream &out, GFNumber const& data) {
             return out << +data.data;
         }
+
+        char asChar() const {
+            return data;
+        }
 };
 

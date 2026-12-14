@@ -27,6 +27,10 @@ int main() {
             std::cout << i << " ";
         }
         std::cout << std::endl;
+        for(GFNumber i : bytes) {
+            std::cout << i.asChar();
+        }
+        std::cout << std::endl << std::endl;;
 
         std::cout << "Encoded form:" << std::endl;
         auto encoded = encode(Polynomial(bytes), xvals);
@@ -35,6 +39,10 @@ int main() {
             std::cout << i << " ";
         }
         std::cout << std::endl;
+        for(GFNumber i : encoded.value()) {
+            std::cout << i.asChar();
+        }
+        std::cout << std::endl << std::endl;;
 
         // Apply errors
         std::cout << "Errors applied:" << std::endl;
@@ -52,6 +60,14 @@ int main() {
             std::cout << encoded.value()[i] << " ";
         }
         std::cout << std::endl;
+        std::cout << "\x1b[48;2;200;0;0m";
+        for(int i = 0; i < encoded.value().size(); i++) {
+            if(i > NUMBER_ERRORS - 1) {
+                std::cout << "\033[0m";
+            }
+            std::cout << encoded.value()[i].asChar();
+        }
+        std::cout << std::endl << std::endl;;
 
         // Decoding
         std::cout << "Decoded:" << std::endl;
@@ -63,6 +79,15 @@ int main() {
                 std::cout << "\x1b[48;2;200;0;0m";
             }
             std::cout << decoded.value()[i] << " ";
+        }
+        std::cout << "\x1b[0m" << std::endl;
+        for(int i = 0; i < decoded.value().size(); i++) {
+            if(decoded.value()[i] == message[i]) {
+                std::cout << "\x1b[48;2;0;100;0m";
+            } else {
+                std::cout << "\x1b[48;2;200;0;0m";
+            }
+            std::cout << decoded.value()[i].asChar();
         }
         std::cout << "\x1b[0m" << std::endl;
 
