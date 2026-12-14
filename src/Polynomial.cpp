@@ -110,9 +110,9 @@ PolyDivResult Polynomial::operator/(const Polynomial &other) const {
     }
     auto quotient = std::deque<GFNumber>(remainder.value().size() - denominator.value().size() + 1);
 
-    for(int i = 0; i < quotient.size(); i++) {
+    for(GFNumber& i : quotient) {
         GFNumber firstTermResult = remainder.value()[0]/ denominator.value()[0];
-        quotient[i] = firstTermResult;
+        i = firstTermResult;
 
         Polynomial subtractor = denominator * firstTermResult;
         // Subtract subtractor from front of remainder

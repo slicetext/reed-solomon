@@ -12,7 +12,7 @@ file(GLOB_RECURSE ALL_SRC_FILES CONFIGURE_DEPENDS
 
 # 2. Separate main.cpp from the rest of the source files
 set(LIB_SOURCES ${ALL_SRC_FILES})
-list(REMOVE_ITEM LIB_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
+list(REMOVE_ITEM LIB_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/Main.cpp")
 
 # 3. Build the core library (works even if LIB_SOURCES only has headers initially)
 add_library(my_core_lib ${LIB_SOURCES})
@@ -22,8 +22,8 @@ target_include_directories(my_core_lib PUBLIC
 target_compile_options(my_core_lib PUBLIC -g)
 
 # 4. Build your main app only if src/main.cpp exists yet
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
-  add_executable(my_app "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/Main.cpp")
+  add_executable(my_app "${CMAKE_CURRENT_SOURCE_DIR}/src/Main.cpp")
   target_link_libraries(my_app PRIVATE my_core_lib)
 endif()
 
